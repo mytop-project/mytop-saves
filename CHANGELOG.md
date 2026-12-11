@@ -3,6 +3,11 @@
 All notable changes to mytop-saves. Versions follow [Semantic Versioning](https://semver.org/)
 (in 0.x, only a new minor version may break the interface; CI's `semver` job enforces it).
 
+## [Unreleased]
+
+### Changed
+- Use mytop-games v0.5.0-pre.1 (engine detection moved in as `engines-detect`; versions read from a game's files), so the agent family shares one scanner.
+
 ## [0.3.3]
 
 ### Changed
