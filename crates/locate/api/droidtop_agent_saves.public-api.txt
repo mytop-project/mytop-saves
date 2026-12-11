@@ -1,0 +1,100 @@
+pub mod droidtop_agent_saves
+pub mod droidtop_agent_saves::copies
+pub struct droidtop_agent_saves::copies::GameCopies
+pub droidtop_agent_saves::copies::GameCopies::copies: alloc::vec::Vec<droidtop_agent_saves::copies::Kept>
+pub droidtop_agent_saves::copies::GameCopies::dir: std::path::PathBuf
+pub droidtop_agent_saves::copies::GameCopies::key: core::option::Option<alloc::string::String>
+pub droidtop_agent_saves::copies::GameCopies::title: core::option::Option<alloc::string::String>
+impl droidtop_agent_saves::copies::GameCopies
+pub fn droidtop_agent_saves::copies::GameCopies::to_review(&self) -> bool
+impl core::clone::Clone for droidtop_agent_saves::copies::GameCopies
+pub fn droidtop_agent_saves::copies::GameCopies::clone(&self) -> Self
+impl core::fmt::Debug for droidtop_agent_saves::copies::GameCopies
+pub fn droidtop_agent_saves::copies::GameCopies::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for droidtop_agent_saves::copies::GameCopies
+pub fn droidtop_agent_saves::copies::GameCopies::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub struct droidtop_agent_saves::copies::Kept
+pub droidtop_agent_saves::copies::Kept::device: alloc::string::String
+pub droidtop_agent_saves::copies::Kept::files: usize
+pub droidtop_agent_saves::copies::Kept::name: alloc::string::String
+pub droidtop_agent_saves::copies::Kept::newest: bool
+pub droidtop_agent_saves::copies::Kept::path: std::path::PathBuf
+pub droidtop_agent_saves::copies::Kept::reviewed: bool
+pub droidtop_agent_saves::copies::Kept::stamp: alloc::string::String
+impl core::clone::Clone for droidtop_agent_saves::copies::Kept
+pub fn droidtop_agent_saves::copies::Kept::clone(&self) -> Self
+impl core::fmt::Debug for droidtop_agent_saves::copies::Kept
+pub fn droidtop_agent_saves::copies::Kept::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for droidtop_agent_saves::copies::Kept
+pub fn droidtop_agent_saves::copies::Kept::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn droidtop_agent_saves::copies::kept(&std::path::Path, &alloc::collections::btree::map::BTreeMap<alloc::string::String, (alloc::string::String, alloc::string::String)>) -> alloc::vec::Vec<droidtop_agent_saves::copies::GameCopies>
+pub fn droidtop_agent_saves::copies::mark_reviewed(&droidtop_agent_saves::copies::GameCopies) -> core::io::error::Result<()>
+pub mod droidtop_agent_saves::engines
+pub const droidtop_agent_saves::engines::RENPY: &str
+pub fn droidtop_agent_saves::engines::mirrors(core::option::Option<&str>) -> bool
+pub fn droidtop_agent_saves::engines::renpy_save_directory(&std::path::Path) -> core::option::Option<alloc::string::String>
+pub fn droidtop_agent_saves::engines::spec_for(&str, &std::path::Path, &str, &droidtop_agent_core::saves::Roots) -> core::option::Option<droidtop_agent_core::saves::SaveSpec>
+pub mod droidtop_agent_saves::ludusavi
+pub enum droidtop_agent_saves::ludusavi::Group
+pub droidtop_agent_saves::ludusavi::Group::Linux
+pub droidtop_agent_saves::ludusavi::Group::Windows
+impl core::clone::Clone for droidtop_agent_saves::ludusavi::Group
+pub fn droidtop_agent_saves::ludusavi::Group::clone(&self) -> Self
+impl core::cmp::Eq for droidtop_agent_saves::ludusavi::Group
+impl core::cmp::PartialEq for droidtop_agent_saves::ludusavi::Group
+pub fn droidtop_agent_saves::ludusavi::Group::eq(&self, &Self) -> bool
+impl core::fmt::Debug for droidtop_agent_saves::ludusavi::Group
+pub fn droidtop_agent_saves::ludusavi::Group::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for droidtop_agent_saves::ludusavi::Group
+impl core::marker::StructuralPartialEq for droidtop_agent_saves::ludusavi::Group
+pub struct droidtop_agent_saves::ludusavi::Index
+pub droidtop_agent_saves::ludusavi::Index::dirs: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub droidtop_agent_saves::ludusavi::Index::games: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::vec::Vec<alloc::string::String>>
+pub droidtop_agent_saves::ludusavi::Index::gog: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub droidtop_agent_saves::ludusavi::Index::linux: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::vec::Vec<alloc::string::String>>
+pub droidtop_agent_saves::ludusavi::Index::steam: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub droidtop_agent_saves::ludusavi::Index::titles: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+impl droidtop_agent_saves::ludusavi::Index
+pub fn droidtop_agent_saves::ludusavi::Index::name_for(&self, &str, &str, core::option::Option<&str>) -> core::option::Option<&alloc::string::String>
+pub fn droidtop_agent_saves::ludusavi::Index::spec_for(&self, &str, &str, core::option::Option<&str>) -> core::option::Option<droidtop_agent_core::saves::SaveSpec>
+pub fn droidtop_agent_saves::ludusavi::Index::spec_in(&self, droidtop_agent_saves::ludusavi::Group, &str, &str, core::option::Option<&str>) -> core::option::Option<droidtop_agent_core::saves::SaveSpec>
+impl core::clone::Clone for droidtop_agent_saves::ludusavi::Index
+pub fn droidtop_agent_saves::ludusavi::Index::clone(&self) -> Self
+impl core::default::Default for droidtop_agent_saves::ludusavi::Index
+pub fn droidtop_agent_saves::ludusavi::Index::default() -> Self
+impl core::fmt::Debug for droidtop_agent_saves::ludusavi::Index
+pub fn droidtop_agent_saves::ludusavi::Index::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for droidtop_agent_saves::ludusavi::Index
+pub fn droidtop_agent_saves::ludusavi::Index::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for droidtop_agent_saves::ludusavi::Index
+pub fn droidtop_agent_saves::ludusavi::Index::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub const droidtop_agent_saves::ludusavi::MANIFEST_URL: &str
+pub fn droidtop_agent_saves::ludusavi::convert(&str) -> core::option::Option<alloc::string::String>
+pub fn droidtop_agent_saves::ludusavi::custom_games(&std::path::Path) -> alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::vec::Vec<alloc::string::String>>
+pub fn droidtop_agent_saves::ludusavi::index_from_yaml(impl alloc::io::read::Read) -> core::result::Result<droidtop_agent_saves::ludusavi::Index, alloc::string::String>
+pub fn droidtop_agent_saves::ludusavi::load(&std::path::Path) -> core::option::Option<droidtop_agent_saves::ludusavi::Index>
+pub fn droidtop_agent_saves::ludusavi::update(&std::path::Path) -> core::result::Result<droidtop_agent_saves::ludusavi::Index, alloc::string::String>
+pub struct droidtop_agent_saves::Saves
+pub droidtop_agent_saves::Saves::user: std::sync::poison::mutex::Mutex<alloc::collections::btree::map::BTreeMap<alloc::string::String, droidtop_agent_saves::UserSaves>>
+impl droidtop_agent_saves::Saves
+pub fn droidtop_agent_saves::Saves::lookup(&self, &droidtop_agent_core::proto::GameRef, &droidtop_agent_scan::Scan, bool) -> core::option::Option<(droidtop_agent_core::saves::SaveSpec, droidtop_agent_core::saves::Roots, core::option::Option<droidtop_agent_scan::Found>)>
+pub fn droidtop_agent_saves::Saves::ludusavi_index(&self, bool) -> core::option::Option<droidtop_agent_saves::ludusavi::Index>
+pub fn droidtop_agent_saves::Saves::open(std::path::PathBuf, std::path::PathBuf) -> core::io::error::Result<droidtop_agent_saves::Saves>
+pub fn droidtop_agent_saves::Saves::restore(&self, &droidtop_agent_core::proto::GameRef, &std::path::Path, &droidtop_agent_scan::Scan, &std::path::Path, &str) -> core::result::Result<usize, alloc::string::String>
+pub fn droidtop_agent_saves::Saves::save_user(&self) -> core::io::error::Result<()>
+pub struct droidtop_agent_saves::UserSaves
+pub droidtop_agent_saves::UserSaves::base: core::option::Option<std::path::PathBuf>
+pub droidtop_agent_saves::UserSaves::patterns: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for droidtop_agent_saves::UserSaves
+pub fn droidtop_agent_saves::UserSaves::clone(&self) -> Self
+impl core::default::Default for droidtop_agent_saves::UserSaves
+pub fn droidtop_agent_saves::UserSaves::default() -> Self
+impl core::fmt::Debug for droidtop_agent_saves::UserSaves
+pub fn droidtop_agent_saves::UserSaves::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for droidtop_agent_saves::UserSaves
+pub fn droidtop_agent_saves::UserSaves::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for droidtop_agent_saves::UserSaves
+pub fn droidtop_agent_saves::UserSaves::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn droidtop_agent_saves::file_key(&str) -> alloc::string::String
+pub fn droidtop_agent_saves::library_titles(&droidtop_agent_core::library::Library) -> alloc::collections::btree::map::BTreeMap<alloc::string::String, (alloc::string::String, alloc::string::String)>
+pub fn droidtop_agent_saves::roots_for(core::option::Option<&droidtop_agent_scan::Found>, core::option::Option<std::path::PathBuf>) -> droidtop_agent_core::saves::Roots
