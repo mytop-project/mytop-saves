@@ -6,6 +6,9 @@ All notable changes to mytop-saves. Versions follow [Semantic Versioning](https:
 ## [Unreleased]
 
 ### Changed
+- Use mytop-sync v0.3.0 and mytop-games' ci/merge-engines branch (untagged), the family the agent moves onto.
+
+### Changed
 - Use mytop-games v0.5.0-pre.1 (engine detection moved in as `engines-detect`; versions read from a game's files), so the agent family shares one scanner.
 
 ## [0.3.3]
