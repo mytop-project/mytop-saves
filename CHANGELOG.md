@@ -3,6 +3,12 @@
 All notable changes to mytop-saves. Versions follow [Semantic Versioning](https://semver.org/)
 (in 0.x, only a new minor version may break the interface; CI's `semver` job enforces it).
 
+## [0.4.0]
+
+### Changed (breaking)
+- Use mytop-sync v0.4.0 and mytop-games v0.5.0 (the `apps` protocol, mytop-project/tracker#1012). Their core and
+  scanner types are new minor versions, so a program moves them and this library together. Nothing else changed here.
+
 ## [0.3.3]
 
 ### Changed
