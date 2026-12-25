@@ -3,6 +3,11 @@
 All notable changes to mytop-saves. Versions follow [Semantic Versioning](https://semver.org/)
 (in 0.x, only a new minor version may break the interface; CI's `semver` job enforces it).
 
+## [0.5.0]
+
+### Changed (breaking)
+- Align public save types with mytop-sync 0.5 and mytop-games 0.6. Consumers must update the family together.
+
 ## [0.4.0]
 
 ### Changed (breaking)
