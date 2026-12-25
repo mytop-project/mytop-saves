@@ -12,9 +12,9 @@ name = "droidtop_agent_saves"
 path = "src/lib.rs"
 
 [dependencies]
-droidtop-agent-core = { package = "sync-core", git = "https://github.com/mytop-project/mytop-sync", rev = "19463470dfb1756e9b829c6981806fe14db0a312" }
-droidtop-agent-scan = { package = "games-scan", git = "https://github.com/mytop-project/mytop-games", rev = "5b4881bb20326d31d32eb66ea2970c9dbba4ce35" }
-droidtop-agent-store = { package = "sync-store", git = "https://github.com/mytop-project/mytop-sync", rev = "19463470dfb1756e9b829c6981806fe14db0a312" }
+droidtop-agent-core = { package = "sync-core", git = "https://github.com/mytop-project/mytop-sync", rev = "1a32588fb5ece83c1d7b43766820b7297377395b" }
+droidtop-agent-scan = { package = "games-scan", git = "https://github.com/mytop-project/mytop-games", rev = "be1bfb0cd3e8aa97de83cac5a317201df48b2f75" }
+droidtop-agent-store = { package = "sync-store", git = "https://github.com/mytop-project/mytop-sync", rev = "1a32588fb5ece83c1d7b43766820b7297377395b" }
 serde.workspace = true
 serde_json.workspace = true
 # The Ludusavi manifest is YAML; it is read once when it is updated and kept

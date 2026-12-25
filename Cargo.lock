@@ -936,7 +936,7 @@ dependencies = [
 [[package]]
 name = "games-scan"
 version = "0.6.0"
-source = "git+https://github.com/mytop-project/mytop-games?rev=5b4881bb20326d31d32eb66ea2970c9dbba4ce35#5b4881bb20326d31d32eb66ea2970c9dbba4ce35"
+source = "git+https://github.com/mytop-project/mytop-games?rev=be1bfb0cd3e8aa97de83cac5a317201df48b2f75#be1bfb0cd3e8aa97de83cac5a317201df48b2f75"
 dependencies = [
  "dirs",
  "engines-detect",
@@ -2469,7 +2469,7 @@ dependencies = [
 [[package]]
 name = "sync-core"
 version = "0.5.0"
-source = "git+https://github.com/mytop-project/mytop-sync?rev=19463470dfb1756e9b829c6981806fe14db0a312#19463470dfb1756e9b829c6981806fe14db0a312"
+source = "git+https://github.com/mytop-project/mytop-sync?rev=1a32588fb5ece83c1d7b43766820b7297377395b#1a32588fb5ece83c1d7b43766820b7297377395b"
 dependencies = [
  "age",
  "boringtun",
@@ -2498,7 +2498,7 @@ dependencies = [
 [[package]]
 name = "sync-store"
 version = "0.5.0"
-source = "git+https://github.com/mytop-project/mytop-sync?rev=19463470dfb1756e9b829c6981806fe14db0a312#19463470dfb1756e9b829c6981806fe14db0a312"
+source = "git+https://github.com/mytop-project/mytop-sync?rev=1a32588fb5ece83c1d7b43766820b7297377395b#1a32588fb5ece83c1d7b43766820b7297377395b"
 dependencies = [
  "dirs",
  "gethostname",
