@@ -111,13 +111,13 @@ impl Saves {
         let archive = archive.join(file_key(&game.key));
         // The copy being restored may itself be this computer's newest copy, which keeping would move.
         if !copy.starts_with(savesync::copy_dir(&archive, device)) {
-            savesync::keep_copy(droidtop_agent_core::saves::collect(&spec, &roots).into_iter(), &archive, device)
+            savesync::keep_copy(droidtop_agent_core::saves::collect_checked(&spec, &roots).map_err(|e| e.to_string())?.into_iter(), &archive, device)
                 .map_err(|e| e.to_string())?;
         }
         if !copy.is_dir() {
             return Err("That copy is no longer kept: older copies are dropped as newer ones come.".into());
         }
-        savesync::restore_copy(copy, &roots).map_err(|e| e.to_string())
+        savesync::restore_copy_checked(copy, &roots, &spec).map_err(|e| e.to_string())
     }
 }
 
