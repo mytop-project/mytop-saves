@@ -936,7 +936,7 @@ dependencies = [
 [[package]]
 name = "games-scan"
 version = "0.6.0"
-source = "git+https://github.com/mytop-project/mytop-games?rev=46bc03cdd1b80485c45a794a0f37e5a0bedca975#46bc03cdd1b80485c45a794a0f37e5a0bedca975"
+source = "git+https://github.com/mytop-project/mytop-games?rev=900971aa7aeb7eb508b68a94af180650a6b8a6f4#900971aa7aeb7eb508b68a94af180650a6b8a6f4"
 dependencies = [
  "dirs",
  "engines-detect",
