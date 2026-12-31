@@ -37,6 +37,11 @@ jobs:
         with:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      # windowcast's identity and pairing are called in the shared library libonii-windowcast
+      # (mytop-project/tracker#1035): it is built first, at the commit Cargo.toml pins.
+      - name: Stage libonii-windowcast
+        shell: bash
+        run: scripts/stage-windowcast-lib.sh
       - name: Format check
         if: runner.os == 'Linux'
         run: cargo fmt --all -- --check
@@ -59,6 +64,11 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      # windowcast's identity and pairing are called in the shared library libonii-windowcast
+      # (mytop-project/tracker#1035): it is built first, at the commit Cargo.toml pins.
+      - name: Stage libonii-windowcast
+        shell: bash
+        run: scripts/stage-windowcast-lib.sh
       - name: Clippy
         run: cargo clippy --workspace --all-targets --keep-going -- -D warnings
       - name: Test
@@ -117,13 +127,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: c7b12ac2c79bd91fb87ec264ce72278ff7213197
+          ref: e6bb104f54f8e3b7d3ec60bded5a55793252b39b
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: 900971aa7aeb7eb508b68a94af180650a6b8a6f4
+          ref: 16403e419e6784e719c3bf9f197e3e77a4dc2d69
           path: games
           persist-credentials: false
       - name: The droidtop-agent branch this change goes with
@@ -147,6 +157,8 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: agent
+      - name: Stage libonii-windowcast
+        run: lib/scripts/stage-windowcast-lib.sh
       # Match the Agent's own Linux Windowcast build prerequisites; libspa-sys
       # uses pkg-config's libpipewire-0.3 metadata when compiling the host.
       - name: Install Linux Windowcast dependencies
@@ -166,13 +178,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: c7b12ac2c79bd91fb87ec264ce72278ff7213197
+          ref: e6bb104f54f8e3b7d3ec60bded5a55793252b39b
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: 900971aa7aeb7eb508b68a94af180650a6b8a6f4
+          ref: 16403e419e6784e719c3bf9f197e3e77a4dc2d69
           path: games
           persist-credentials: false
       - name: The droidtop branch this change goes with
@@ -198,6 +210,8 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: droidtop/native
+      - name: Stage libonii-windowcast
+        run: lib/scripts/stage-windowcast-lib.sh
       - name: Test droidtop's native library against this commit
         run: SYNC_DIR="$GITHUB_WORKSPACE/sync" GAMES_DIR="$GITHUB_WORKSPACE/games" lib/scripts/with-this-library.sh droidtop/native test --locked
       - name: Build it for arm64-v8a and x86_64
@@ -213,7 +227,7 @@ jobs:
           export AR_aarch64_linux_android="$bin/llvm-ar"
           export AR_x86_64_linux_android="$bin/llvm-ar"
           for target in aarch64-linux-android x86_64-linux-android; do
-            SYNC_DIR="$GITHUB_WORKSPACE/sync" GAMES_DIR="$GITHUB_WORKSPACE/games" lib/scripts/with-this-library.sh droidtop/native build --release --target "$target"
+            ONII_WINDOWCAST_LIB_DIR="$(lib/scripts/stage-windowcast-lib.sh "$target")" SYNC_DIR="$GITHUB_WORKSPACE/sync" GAMES_DIR="$GITHUB_WORKSPACE/games" lib/scripts/with-this-library.sh droidtop/native build --release --target "$target"
           done
           ls -l droidtop/native/target/*-linux-android/release/libdroidtop_agent.so 2>/dev/null || true
 
