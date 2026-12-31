@@ -117,13 +117,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: v0.2.4
+          ref: c7b12ac2c79bd91fb87ec264ce72278ff7213197
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: v0.4.3
+          ref: 900971aa7aeb7eb508b68a94af180650a6b8a6f4
           path: games
           persist-credentials: false
       - name: The droidtop-agent branch this change goes with
@@ -132,16 +132,9 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          ref=main
-          # A change that droidtop-agent must follow is one change in two repositories: a ci/ branch of the same name there
-          # is built with this one. While droidtop-agent's half of such a change has not landed,
-          # .github/users-build-ref names its branch, so main and the release build against it.
-          named="$(cat lib/.github/users-build-ref 2>/dev/null | tr -d '[:space:]' || true)"
-          if [[ "$BRANCH" == ci/* ]] && git ls-remote --exit-code --heads https://github.com/mytop-project/droidtop-agent "refs/heads/$BRANCH" >/dev/null; then
-            ref="$BRANCH"
-          elif [[ "$named" == ci/* ]] && git ls-remote --exit-code --heads https://github.com/mytop-project/droidtop-agent "refs/heads/$named" >/dev/null; then
-            ref="$named"
-          fi
+          # Consumers develop on the canonical branch. Sibling libraries above
+          # must match the exact Git revisions in this library's Cargo.toml.
+          ref=develop
           echo "droidtop-agent: $ref"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -172,13 +165,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: v0.2.4
+          ref: c7b12ac2c79bd91fb87ec264ce72278ff7213197
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: v0.4.3
+          ref: 900971aa7aeb7eb508b68a94af180650a6b8a6f4
           path: games
           persist-credentials: false
       - name: The droidtop branch this change goes with
@@ -187,13 +180,8 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          # droidtop is mytop-project/oniidroid now, and its working branch is develop.
+          # Qualify the current consumer on its canonical working branch.
           ref=develop
-          # A change that droidtop must follow is one change in two repositories: a ci/ branch of the same name there
-          # is built with this one.
-          if [[ "$BRANCH" == ci/* ]] && git ls-remote --exit-code --heads https://github.com/mytop-project/oniidroid "refs/heads/$BRANCH" >/dev/null; then
-            ref="$BRANCH"
-          fi
           echo "droidtop: $ref"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -250,7 +238,8 @@ jobs:
       - run: python3 tools/test_release_channel.py
 
   release:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/stable' || github.ref == 'refs/heads/testing' || github.ref == 'refs/heads/unstable')
+    # Publication is owned by GitHub; mirrored Forgejo channel refs must not publish a second release.
+    if: github.server_url == 'https://github.com' && github.event_name == 'push' && (github.ref == 'refs/heads/stable' || github.ref == 'refs/heads/testing' || github.ref == 'refs/heads/unstable')
     needs: [test, droidtop-agent, semver, droidtop, spec, release-policy]
     runs-on: ubuntu-24.04
     permissions:
