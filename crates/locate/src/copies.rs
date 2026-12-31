@@ -123,7 +123,11 @@ mod tests {
 
     #[test]
     fn the_archive_lists_each_devices_copy_then_older_ones() {
-        let root = std::env::temp_dir().join(format!("dtagent-archive-{}", std::process::id()));
+        // macOS may report the system temporary parent through /var, a link.
+        // The archive API deliberately refuses links in configured paths.
+        let parent = std::env::temp_dir();
+        let parent = if cfg!(unix) { parent.canonicalize().unwrap() } else { parent };
+        let root = parent.join(format!("dtagent-archive-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let game = root.join("steam_440");
         let save = root.join("save.dat");
