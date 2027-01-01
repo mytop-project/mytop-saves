@@ -127,13 +127,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: e0cef545f99bc55d839987e8c4304312b76de109
+          ref: 0d2f84234234d06edda1d6c40d1739692d2fbc0f
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: 2c2784985e8d1355484a943fc948b3cfcef6aaea
+          ref: cf4060d52057f2c8c31e425918c853029dffa209
           path: games
           persist-credentials: false
       - name: The droidtop-agent branch this change goes with
@@ -163,6 +163,10 @@ jobs:
       # uses pkg-config's libpipewire-0.3 metadata when compiling the host.
       - name: Install Linux Windowcast dependencies
         run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev libpulse-dev libpipewire-0.3-dev libclang-dev pkg-config libpam0g-dev libkrb5-dev
+      # Droidtop Agent calls libonii-sync (mytop-project/tracker#1041): its own script builds the library at the
+      # mytop-sync commit the Agent pins, with libonii-net beside it.
+      - name: Stage libonii-sync for droidtop-agent
+        run: agent/scripts/stage-sync-lib.sh
       - name: Build and test droidtop-agent against this commit
         run: SYNC_DIR="$GITHUB_WORKSPACE/sync" GAMES_DIR="$GITHUB_WORKSPACE/games" lib/scripts/with-this-library.sh agent test --workspace --no-fail-fast
 
@@ -178,13 +182,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: e0cef545f99bc55d839987e8c4304312b76de109
+          ref: 0d2f84234234d06edda1d6c40d1739692d2fbc0f
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: 2c2784985e8d1355484a943fc948b3cfcef6aaea
+          ref: cf4060d52057f2c8c31e425918c853029dffa209
           path: games
           persist-credentials: false
       - name: The droidtop branch this change goes with
