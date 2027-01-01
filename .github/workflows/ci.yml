@@ -127,13 +127,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: e6bb104f54f8e3b7d3ec60bded5a55793252b39b
+          ref: e0cef545f99bc55d839987e8c4304312b76de109
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: 16403e419e6784e719c3bf9f197e3e77a4dc2d69
+          ref: 2c2784985e8d1355484a943fc948b3cfcef6aaea
           path: games
           persist-credentials: false
       - name: The droidtop-agent branch this change goes with
@@ -178,13 +178,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-sync
-          ref: e6bb104f54f8e3b7d3ec60bded5a55793252b39b
+          ref: e0cef545f99bc55d839987e8c4304312b76de109
           path: sync
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: mytop-project/mytop-games
-          ref: 16403e419e6784e719c3bf9f197e3e77a4dc2d69
+          ref: 2c2784985e8d1355484a943fc948b3cfcef6aaea
           path: games
           persist-credentials: false
       - name: The droidtop branch this change goes with
